@@ -34,7 +34,7 @@ window.SITE = {
     {
       name: "SIZE", tag: "Strength & hypertrophy", price: "29.99", link: "",
       desc: "A 6-week progressive training block.",
-      length: "6 weeks", days: "", level: "", equipment: "",
+      length: "6 Weeks", days: "5", level: "Intermediate", equipment: "Full Gym Access",
       about: "SIZE is a strength and hypertrophy program built as a 6-week progressive training block. Every workout lays out the exercises, sets, reps and tempo week by week, so you always know exactly what to do.",
       phases: [
         { name: "Phase 1", weeks: "Weeks 1–3" },
@@ -45,7 +45,7 @@ window.SITE = {
     {
       name: "Big 6", tag: "PDF program", price: "29.99", link: "",
       desc: "Strength program built around six big lifts.",
-      length: "", days: "", level: "", equipment: "",
+      length: "3-6 Weeks", days: "3-6 days per week", level: "Intermediate", equipment: "Full Gym Access",
       about: "",
       phases: [],
       includes: [],
@@ -61,7 +61,7 @@ window.SITE = {
     {
       name: "Foundational Strength", tag: "PDF program", price: "29.99", link: "",
       desc: "Build your base on the fundamental lifts with simple, steady progressions.",
-      length: "", days: "", level: "", equipment: "",
+      length: "4 Weeks", days: "4", level: "Beginner", equipment: "Full Gym Access",
       about: "",
       phases: [],
       includes: [],
