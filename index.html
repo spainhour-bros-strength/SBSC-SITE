@@ -109,6 +109,37 @@ nav a.on{color:var(--or);border-color:var(--or)}
   <div class="grid" id="g-programs"></div>
 </div></section>
 
+<style>
+.pd-back{display:inline-flex;align-items:center;gap:8px;font:600 16px Oswald,sans-serif;color:var(--mut);text-decoration:none;min-height:44px;margin-bottom:18px}
+.pd-back:hover{color:var(--or)}
+.pd-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.pd-top .art{box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.pd-top h1{font-size:clamp(56px,8vw,104px)}
+.pd-top .lead{color:#cfc9c3;font-size:20px;margin:14px 0 0}
+.pd-buy{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+.pd-buy .price{font-size:54px}
+.pd-buy .buy{min-height:54px;padding:0 32px;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:2px;background:var(--line);margin-top:48px}
+.stats div{background:var(--ch);padding:18px 20px}
+.stats small{display:block;font:600 14px Oswald,sans-serif;color:var(--or)}
+.stats b{font:400 30px/1.05 "Bebas Neue",sans-serif}
+.pd-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:48px}
+.pd-body h2{font-size:40px;margin-bottom:12px}
+.pd-body p{color:#cfc9c3;margin:0 0 14px}
+.phases{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.phases div{border:2px solid var(--or);padding:14px 22px;min-width:150px}
+.phases b{display:block;font:700 20px Oswald,sans-serif}
+.phases span{font:600 14px Oswald,sans-serif;color:var(--or)}
+.phases p{margin:6px 0 0;font-size:16px}
+.more{margin-top:72px}
+.more h2{font-size:44px;margin-bottom:20px}
+@media(max-width:860px){.pd-top,.pd-body{grid-template-columns:minmax(0,1fr)}.pd-top{gap:26px}}
+a.card{text-decoration:none;color:inherit}
+.view{font:700 16px Oswald,sans-serif;color:var(--or)}
+a.card:hover .view{color:var(--paper)}
+</style>
+<section data-tab="program" class="page"><div class="wrap" id="pd"></div></section>
+
 <section data-tab="apparel" class="page"><div class="wrap">
   <div class="head"><div><span class="kick">Wear the brand</span><h2>Apparel</h2></div><p>Size is chosen at checkout.</p></div>
   <div id="g-apparel"></div>
@@ -206,7 +237,25 @@ const art=p=>{
  return `<div class="cv"><b><i>${esc(p.name)}</i></b><span><img src="logo-black.webp" alt=""></span></div>`;
 };
 const card=p=>`<article class="card"><div class="art">${art(p)}</div><div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">$${esc(String(p.price).replace(/^\$/,""))}</span>${p.link?`<a class="buy" href="${esc(p.link)}" target="_top" rel="noopener">Buy now</a>`:`<span class="buy soon">Coming soon</span>`}</div></div></article>`;
-$("#g-programs").innerHTML=PROGRAMS.map(card).join("");
+const money=p=>"$"+esc(String(p.price).replace(/^\$/,""));
+const slug=p=>String(p.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const buyBtn=p=>p.link?`<a class="buy" href="${esc(p.link)}" target="_top" rel="noopener">Buy now</a>`:`<span class="buy soon">Coming soon</span>`;
+const pcard=p=>`<a class="card" href="#program-${slug(p)}"><div class="art">${art(p)}</div><div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">${money(p)}</span><span class="view">View program →</span></div></div></a>`;
+$("#g-programs").innerHTML=PROGRAMS.map(pcard).join("");
+const DEF_INCL=["Day-by-day PDF program, one page per workout","Sets, reps and tempo for every exercise","A column to log your weights each week","Instant download after checkout"];
+function detail(p){
+ const stats=[["Length",p.length],["Days per week",p.days],["Level",p.level],["Equipment",p.equipment]].filter(x=>x[1]);
+ const incl=(p.includes&&p.includes.length?p.includes:DEF_INCL);
+ const others=PROGRAMS.filter(x=>x!==p);
+ const paras=String(p.about||p.desc||"").split(/\n+/).filter(Boolean);
+ return `<a class="pd-back" href="#programs">← All programs</a>
+ <div class="pd-top"><div class="art">${art(p)}</div><div><span class="kick">${esc(p.tag||"")}</span><h1>${esc(p.name)}</h1><p class="lead">${esc(p.desc||"")}</p><div class="pd-buy"><span class="price">${money(p)}</span>${buyBtn(p)}</div></div></div>
+ ${stats.length?`<div class="stats">${stats.map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>`:""}
+ <div class="pd-body"><div><h2>About the program</h2>${paras.map(t=>`<p>${esc(t)}</p>`).join("")}
+ ${p.phases&&p.phases.length?`<h2 style="margin-top:28px">Phases</h2><div class="phases">${p.phases.map(ph=>`<div><b>${esc(ph.name||"")}</b><span>${esc(ph.weeks||"")}</span>${ph.focus?`<p>${esc(ph.focus)}</p>`:""}</div>`).join("")}</div>`:""}</div>
+ <div><h2>What you get</h2><ul class="incl" style="margin-top:0">${incl.map(t=>`<li><b>${esc(t)}</b></li>`).join("")}</ul></div></div>
+ ${others.length?`<div class="more"><h2>More programs</h2><div class="grid">${others.map(pcard).join("")}</div></div>`:""}`;
+}
 function fit(){
  document.querySelectorAll(".cv b").forEach(b=>{
   const i=b.firstChild,w=b.clientWidth-parseFloat(getComputedStyle(b).paddingLeft)*2,h=b.clientHeight*.8;
@@ -227,9 +276,11 @@ $("#g-apparel").innerHTML=APPAREL.length?`<div class="grid">${APPAREL.map(card).
 
 const tabs=["home","programs","apparel","online-coaching"];
 function show(){
- const t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ const h=location.hash.slice(1);let t=tabs.includes(h)?h:"home";
+ if(h.startsWith("program-")){const p=PROGRAMS.find(x=>"program-"+slug(x)===h);if(p){$("#pd").innerHTML=detail(p);t="program";document.title=p.name+" — Spainhour Bros Strength Co."}else t="programs"}
+ if(t!=="program")document.title="Spainhour Bros Strength Co.";
  document.querySelectorAll("section[data-tab]").forEach(s=>s.classList.toggle("on",s.dataset.tab===t));
- document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+t));
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+(t==="program"?"programs":t)));
  window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",show);show();

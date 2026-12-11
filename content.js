@@ -19,16 +19,53 @@ window.SITE = {
   about: "Spainhour Bros Strength Co. is built on collegiate strength and conditioning experience. We write straightforward, proven training for athletes and everyday lifters who want to get stronger, move better and stay that way.",
 
   /* ---------- PROGRAMS ----------
-     name:  program name (also printed on the cover)
-     tag:   small orange line above the name
-     desc:  short description
-     price: price without the $
-     link:  checkout link (Stripe / GoDaddy pay link). Leave "" to show "Coming soon".  */
+     Each program gets its own page (click its card). Fields:
+     name:      program name (also printed on the cover)
+     tag:       small orange line above the name
+     desc:      one-line description (card + top of its page)
+     price:     price without the $
+     link:      checkout link (Stripe / GoDaddy pay link). Leave "" to show "Coming soon".
+     ---- program page extras (leave "" or [ ] to hide) ----
+     length, days, level, equipment:  "At a glance" boxes
+     about:     longer description. Start a new paragraph with \n\n
+     phases:    list of { name: "Phase 1", weeks: "Weeks 1–3", focus: "optional note" },
+     includes:  "What you get" list. Leave [ ] to use the standard list.          */
   programs: [
-    { name: "SIZE",                  tag: "6-week training block", desc: "A progressive hypertrophy block with sets, reps and tempo laid out day by day.", price: "29.99", link: "" },
-    { name: "Big 6",                 tag: "PDF program",           desc: "Strength program built around six big lifts.",                                   price: "29.99", link: "" },
-    { name: "Summer Arc",            tag: "PDF program",           desc: "A summer training block to build strength and conditioning.",                     price: "29.99", link: "" },
-    { name: "Foundational Strength", tag: "PDF program",           desc: "Build your base on the fundamental lifts with simple, steady progressions.",      price: "29.99", link: "" },
+    {
+      name: "SIZE", tag: "Strength & hypertrophy", price: "29.99", link: "",
+      desc: "A 6-week progressive training block.",
+      length: "6 weeks", days: "", level: "", equipment: "",
+      about: "SIZE is a strength and hypertrophy program built as a 6-week progressive training block. Every workout lays out the exercises, sets, reps and tempo week by week, so you always know exactly what to do.",
+      phases: [
+        { name: "Phase 1", weeks: "Weeks 1–3" },
+        { name: "Phase 2", weeks: "Weeks 4–6" },
+      ],
+      includes: [],
+    },
+    {
+      name: "Big 6", tag: "PDF program", price: "29.99", link: "",
+      desc: "Strength program built around six big lifts.",
+      length: "", days: "", level: "", equipment: "",
+      about: "",
+      phases: [],
+      includes: [],
+    },
+    {
+      name: "Summer Arc", tag: "PDF program", price: "29.99", link: "",
+      desc: "A summer training block to build strength and conditioning.",
+      length: "", days: "", level: "", equipment: "",
+      about: "",
+      phases: [],
+      includes: [],
+    },
+    {
+      name: "Foundational Strength", tag: "PDF program", price: "29.99", link: "",
+      desc: "Build your base on the fundamental lifts with simple, steady progressions.",
+      length: "", days: "", level: "", equipment: "",
+      about: "",
+      phases: [],
+      includes: [],
+    },
   ],
 
   /* ---------- APPAREL ----------

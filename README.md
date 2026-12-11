@@ -17,9 +17,11 @@ Everything you'll normally change lives in **`content.js`**: the headline, the a
 **Turn on a Buy button:** paste the checkout link between the quotes:
 `link: "https://buy.stripe.com/abc123"`
 
-**Add a program:** copy a whole program line, from `{` through `},`, paste it on the next line and change the name, tag, description and price. The cover is made automatically from the name.
+**Add a program:** copy a whole program block, from `{` through `},`, paste it on the next line and change the name, tag, description and price. The cover is made automatically from the name.
 
-**Remove a program:** delete its whole line, from `{` through `},`.
+**Fill in a program's page:** each program has its own page (click its card). In its block in `content.js`, fill in `length`, `days`, `level` and `equipment` for the "At a glance" boxes, plus `about` for the longer description (use `\n\n` to start a new paragraph) and `phases`. Anything left as `""` or `[ ]` is hidden.
+
+**Remove a program:** delete its whole block, from `{` through `},`.
 
 **Add apparel with a photo:**
 1. Click **Add file → Upload files**, drag in the photo (e.g. `tee.jpg`) and commit.
