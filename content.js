@@ -32,7 +32,7 @@ window.SITE = {
      includes:  "What you get" list. Leave [ ] to use the standard list.          */
   programs: [
     {
-      name: "SIZE", tag: "Strength & hypertrophy", price: "29.99", link: "",
+      name: "SIZE", tag: "Strength & hypertrophy", price: "29.99", link: "https://buy.stripe.com/3cIeVd0OWfbXarK6Qc5EY00",
       desc: "A 6-week progressive training block.",
       length: "6 Weeks", days: "5", level: "Intermediate", equipment: "Full Gym Access",
       about: "SIZE is a strength and hypertrophy program built as a 6-week progressive training block. Every workout lays out the exercises, sets, reps and tempo week by week, so you always know exactly what to do.",
@@ -43,7 +43,7 @@ window.SITE = {
       includes: [],
     },
     {
-      name: "Big 6", tag: "PDF program", price: "29.99", link: "",
+      name: "Big 6", tag: "PDF program", price: "29.99", link: "https://buy.stripe.com/14A6oH8ho1l7arKdeA5EY01",
       desc: "Strength program built around six big lifts.",
       length: "3-6 Weeks", days: "3-6 days per week", level: "Intermediate", equipment: "Full Gym Access",
       about: "",
@@ -51,7 +51,7 @@ window.SITE = {
       includes: [],
     },
     {
-      name: "Summer Arc", tag: "PDF program", price: "29.99", link: "",
+      name: "Summer Arc", tag: "PDF program", price: "29.99", link: "https://buy.stripe.com/aFa3cv8hoe7TbvOcaw5EY03",
       desc: "A summer training block to build strength and conditioning.",
       length: "", days: "", level: "", equipment: "",
       about: "",
@@ -59,7 +59,7 @@ window.SITE = {
       includes: [],
     },
     {
-      name: "Foundational Strength", tag: "PDF program", price: "29.99", link: "",
+      name: "Foundational Strength", tag: "PDF program", price: "29.99", link: "https://buy.stripe.com/7sYfZheFM7JveI0b6s5EY02",
       desc: "Build your base on the fundamental lifts with simple, steady progressions.",
       length: "4 Weeks", days: "4", level: "Beginner", equipment: "Full Gym Access",
       about: "",
