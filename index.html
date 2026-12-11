@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spainhour Bros Strength Co.</title>
+<meta name="claude:search" content="Website for a strength and conditioning brand with four tabs: a home page with the logo and a short who-we-are, a shop of downloadable training programs, an apparel section, and an online coaching page with a request form. Black and orange athletic look with condensed display type, like a modern fitness brand site.">
+<meta name="description" content="Training programs, apparel and online coaching from Spainhour Bros Strength Co.">
+<link rel="icon" href="logo-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--or:#FF5A1F;--blk:#141414;--ch:#1d1d1d;--ch2:#262626;--paper:#FAF8F5;--mut:#a39d97;--line:#2e2e2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blk);color:var(--paper);font:500 18px/1.5 "Barlow Condensed",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.95;margin:0;letter-spacing:.01em}
+a{color:inherit}button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.kick{font:700 15px/1 Oswald,sans-serif;color:var(--or);letter-spacing:.06em;margin-bottom:12px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;font:700 17px Oswald,sans-serif;text-decoration:none;background:var(--or);color:#000;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.btn:hover{background:var(--paper)}
+.btn.alt{background:var(--paper)}.btn.alt:hover{background:var(--or)}
+section[data-tab]{display:none}section[data-tab].on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(20,20,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand span{font:400 23px/1 "Bebas Neue",sans-serif;letter-spacing:.03em}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{text-decoration:none;font:600 16px Oswald,sans-serif;color:#cfcfcf;padding:10px 14px;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+nav a:hover{color:var(--paper)}
+nav a.on{color:var(--or);border-color:var(--or)}
+@media(max-width:820px){header .wrap{gap:0;padding-top:8px}.brand span{font-size:20px}nav{margin:0 -20px;padding:0 12px;width:calc(100% + 40px);overflow-x:auto}nav a{white-space:nowrap;padding:8px 10px}}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#home"><img src="logo-sm.webp" alt="" width="57" height="46"><span>Spainhour Bros Strength Co.</span></a>
+  <nav id="nav"><a href="#home">Home</a><a href="#programs">Programs</a><a href="#apparel">Apparel</a><a href="#online-coaching">Online Coaching</a></nav>
+</div></header>
+
+<main>
+
+<style>
+.home{text-align:center;padding:64px 0 80px}
+.home img{width:min(340px,72vw);height:auto;aspect-ratio:916/733;display:block;margin:0 auto 36px}
+.home h1{font-size:clamp(46px,7vw,80px)}
+.home h1 em{font-style:normal;color:var(--or)}
+.home p{max-width:36em;margin:20px auto 0;color:#cfc9c3;font-size:20px}
+.home .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:64px;background:var(--line);text-align:left}
+.pillars div{background:var(--ch);padding:24px}
+.pillars b{display:block;font:400 28px/1 "Bebas Neue",sans-serif;color:var(--or);margin-bottom:6px}
+.pillars p{margin:0;font-size:17px;color:var(--mut);max-width:none}
+@media(max-width:720px){.pillars{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-tab="home" class="home"><div class="wrap">
+  <img src="logo.webp" alt="Spainhour Bros Strength Co." width="916" height="733">
+  <h1>Strong for <em>life.</em></h1>
+  <p>Spainhour Bros Strength Co. is built on collegiate strength and conditioning experience. We write straightforward, proven training for athletes and everyday lifters who want to get stronger, move better and stay that way.</p>
+  <div class="cta"><a class="btn" href="#programs">Shop programs</a><a class="btn alt" href="#online-coaching">Online coaching</a></div>
+  <div class="pillars">
+    <div><b>Programs</b><p>Day-by-day training plans you can download and start today.</p></div>
+    <div><b>Coaching</b><p>Online coaching built around your goals, schedule and equipment.</p></div>
+    <div><b>Apparel</b><p>Gear to train in and represent the brand.</p></div>
+  </div>
+</div></section>
+
+<style>
+.page{padding:56px 0 80px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 30px;margin-bottom:30px}
+.head h2{font-size:clamp(48px,7vw,80px)}
+.head p{color:var(--mut);max-width:34em;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.card{background:var(--ch);display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.art{position:relative;aspect-ratio:5/4;background:var(--ch2);overflow:hidden;display:grid;place-items:center}
+.art::before{content:"";position:absolute;inset:0 0 0 46%;background:var(--or);clip-path:polygon(30% 0,100% 0,100% 100%,0 100%)}
+.art img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover{position:relative;width:52%;aspect-ratio:8.5/11;background:var(--blk);box-shadow:0 14px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:space-between;padding:10% 9%;border-top:5px solid var(--or)}
+.cover b{font:400 clamp(26px,3vw,36px)/.9 "Bebas Neue",sans-serif;color:var(--paper)}
+.cover small{font:600 11px/1.2 Oswald,sans-serif;color:var(--or)}
+.cover img{width:46%;align-self:end}
+.body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font:600 14px Oswald,sans-serif;color:var(--or)}
+.card h3{font-size:34px}
+.card p{margin:0;color:var(--mut);flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.price{font:400 38px/1 "Bebas Neue",sans-serif}
+.buy{background:var(--or);color:#000;text-decoration:none;font:700 16px Oswald,sans-serif;min-height:46px;padding:0 22px;display:inline-flex;align-items:center;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.buy:hover{background:var(--paper)}
+.buy.soon{background:var(--ch2);color:var(--mut);pointer-events:none}
+.sample{font-size:15px;color:var(--mut);margin-top:16px}
+.empty{background:var(--ch);border-left:5px solid var(--or);padding:40px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.empty img{width:120px;height:auto}
+.empty h3{font-size:40px}
+.empty p{margin:8px 0 0;color:var(--mut)}
+@media(max-width:560px){.empty{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-tab="programs" class="page"><div class="wrap">
+  <div class="head"><div><span class="kick">Digital downloads</span><h2>Training programs</h2></div><p>Day-by-day PDF programs with sets, reps, tempo and weekly progressions — the same format our athletes train from.</p></div>
+  <div class="grid" id="g-programs"></div>
+  <p class="sample">Sample products and prices — replace with your own.</p>
+</div></section>
+
+<section data-tab="apparel" class="page"><div class="wrap">
+  <div class="head"><div><span class="kick">Wear the brand</span><h2>Apparel</h2></div><p>Size is chosen at checkout.</p></div>
+  <div id="g-apparel"></div>
+</div></section>
+
+<style>
+.oc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.incl{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:2px;background:var(--line)}
+.incl li{background:var(--ch);padding:16px 20px 16px 52px;position:relative}
+.incl li::before{content:"";position:absolute;left:20px;top:22px;width:14px;height:14px;background:var(--or);clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
+.incl b{display:block;font:600 19px Oswald,sans-serif}
+.incl span{color:var(--mut)}
+.steps{display:flex;gap:2px;margin-top:24px;background:var(--line)}
+.steps div{flex:1;background:var(--ch2);padding:14px 16px}
+.steps b{font:400 34px/1 "Bebas Neue",sans-serif;color:var(--or);display:block}
+.steps span{font-size:16px;color:#cfc9c3}
+form{background:var(--paper);color:var(--blk);padding:30px}
+form h3{font-size:42px;margin-bottom:6px}
+form>p{margin:0 0 20px;color:#5c5650}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font:600 15px Oswald,sans-serif}
+label i{font:500 14px "Barlow Condensed",sans-serif;color:#7a736c;font-style:normal}
+input,select,textarea{font:500 17px "Barlow Condensed",sans-serif;color:var(--blk);background:#fff;border:2px solid #ddd6ce;border-radius:0;padding:10px 12px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--or);outline:none}
+textarea{min-height:110px;resize:vertical}
+form .btn{margin-top:22px;width:100%;background:var(--blk);color:var(--paper);clip-path:none}
+form .btn:hover{background:var(--or);color:#000}
+.status{margin:14px 0 0;font-weight:600}
+.status.ok{color:#1d7a3a}.status.err{color:#b3261e}
+.hp{position:absolute;left:-9999px}
+@media(max-width:900px){.oc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}form{padding:22px}.steps b{font-size:28px}}
+</style>
+<section data-tab="online-coaching" class="page"><div class="wrap">
+  <div class="oc">
+    <div>
+      <span class="kick">Train with us from anywhere</span>
+      <h2 style="font-size:clamp(48px,7vw,80px)">Online coaching</h2>
+      <p style="color:#cfc9c3;margin:16px 0 0">One-on-one coaching built around your goals, schedule and equipment — wherever you train.</p>
+      <ul class="incl">
+        <li><b>Custom program</b><span>Written for you and updated as you progress.</span></li>
+        <li><b>Weekly check-ins</b><span>Review your training, adjust the plan, answer questions.</span></li>
+        <li><b>Video form review</b><span>Send your lifts and get technique feedback.</span></li>
+      </ul>
+      <div class="steps"><div><b>1</b><span>Send a request</span></div><div><b>2</b><span>We reach out</span></div><div><b>3</b><span>Start training</span></div></div>
+    </div>
+    <form id="req" novalidate>
+      <h3>Request coaching</h3>
+      <p>Tell us about yourself and we'll get back to you with next steps.</p>
+      <div class="fields">
+        <label>Name<input name="name" id="f-name" autocomplete="name" required></label>
+        <label>Email<input name="email" id="f-email" type="email" autocomplete="email" required></label>
+        <label>Phone <i>optional</i><input name="phone" id="f-phone" type="tel" autocomplete="tel"></label>
+        <label>Age<input name="age" id="f-age" type="number" min="10" max="99" inputmode="numeric"></label>
+        <label>Main goal<select name="goal" id="f-goal"><option>Get stronger</option><option>Build muscle</option><option>Sports performance</option><option>Lose fat</option><option>General fitness</option><option>Other</option></select></label>
+        <label>Training experience<select name="experience" id="f-exp"><option>New to lifting</option><option>1–3 years</option><option>3+ years</option><option>Competitive athlete</option></select></label>
+        <label>Days per week available<select name="days" id="f-days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label>Where you train<select name="equipment" id="f-eq"><option>Full gym</option><option>Home gym</option><option>Limited equipment</option></select></label>
+        <label class="full">Injuries or limitations <i>optional</i><input name="injuries" id="f-inj"></label>
+        <label class="full">Anything else we should know?<textarea name="message" id="f-msg"></textarea></label>
+        <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <button class="btn" type="submit" id="send">Send request</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+</main>
+
+<style>
+footer{background:#0c0c0c;border-top:4px solid var(--or)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;padding-block:28px}
+footer img{height:60px;width:auto}
+footer small{color:var(--mut);font-size:15px}
+</style>
+<footer><div class="wrap"><img src="logo-sm.webp" alt="Spainhour Bros Strength Co." width="75" height="60"><small>© <span id="yr"></span> Spainhour Bros Strength Co. · spainhourbros.com</small></div></footer>
+
+<script>
+{
+/* ===================== EDIT HERE =====================
+   FORM_ENDPOINT: your Formspree form URL (https://formspree.io/f/xxxxxxx).
+   Coaching requests are emailed to you once this is set.            */
+const FORM_ENDPOINT="";
+
+/* PROGRAMS — link: Stripe Payment Link. photo: optional image file. */
+const PROGRAMS=[
+ {name:"Strength Foundation",tag:"12 weeks · 3 days/week",desc:"Build your base on the big lifts with simple, steady progressions.",price:49,link:"",photo:""},
+ {name:"Size",tag:"6 weeks · 4 days/week",desc:"Hypertrophy block with tempo and volume laid out week by week.",price:59,link:"",photo:""},
+ {name:"Athlete Off-Season",tag:"8 weeks · 4 days/week",desc:"Strength, power and speed work for the off-season athlete.",price:69,link:"",photo:""}
+];
+
+/* APPAREL — add items like this (photo = image file next to index.html):
+   {name:"Logo Tee",tag:"Black · S–2XL",desc:"Heavyweight cotton tee.",price:28,link:"https://buy.stripe.com/...",photo:"tee.jpg"}, */
+const APPAREL=[
+];
+/* ===================================================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const art=p=>p.photo?`<img class="ph" src="${esc(p.photo)}" alt="${esc(p.name)}">`:`<div class="cover"><small>Spainhour Bros Strength Co.</small><b>${esc(p.name)}</b><img src="logo-sm.webp" alt=""></div>`;
+const card=p=>`<article class="card"><div class="art">${art(p)}</div><div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">$${esc(p.price)}</span>${p.link?`<a class="buy" href="${esc(p.link)}" target="_top" rel="noopener">Buy now</a>`:`<span class="buy soon">Coming soon</span>`}</div></div></article>`;
+$("#g-programs").innerHTML=PROGRAMS.map(card).join("");
+$("#g-apparel").innerHTML=APPAREL.length?`<div class="grid">${APPAREL.map(card).join("")}</div>`
+ :`<div class="empty"><img src="logo-sm.webp" alt=""><div><h3>Apparel drops soon</h3><p>Shirts, hoodies and hats are on the way. Check back soon.</p></div></div>`;
+
+const tabs=["home","programs","apparel","online-coaching"];
+function show(){
+ const t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ document.querySelectorAll("section[data-tab]").forEach(s=>s.classList.toggle("on",s.dataset.tab===t));
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+t));
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);show();
+
+const form=$("#req"),st=$("#status"),btn=$("#send");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ st.className="status";
+ const name=$("#f-name").value.trim(),email=$("#f-email").value.trim();
+ if(!name||!/^\S+@\S+\.\S+$/.test(email)){st.classList.add("err");st.textContent="Please add your name and a valid email.";return}
+ if(!FORM_ENDPOINT){st.classList.add("err");st.textContent="Coaching requests open soon — this form isn't connected yet.";return}
+ btn.disabled=true;btn.textContent="Sending…";
+ try{
+  const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new FormData(form)});
+  if(!r.ok)throw 0;
+  form.reset();st.classList.add("ok");st.textContent="Request sent! We'll be in touch soon.";
+ }catch(_){st.classList.add("err");st.textContent="Something went wrong. Please try again in a moment."}
+ btn.disabled=false;btn.textContent="Send request";
+});
+$("#yr").textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
