@@ -63,8 +63,8 @@ nav a.on{color:var(--or);border-color:var(--or)}
 </style>
 <section data-tab="home" class="home"><div class="wrap">
   <img src="logo.webp" alt="Spainhour Bros Strength Co." width="916" height="733">
-  <h1>Strong for <em>life.</em></h1>
-  <p>Spainhour Bros Strength Co. is built on collegiate strength and conditioning experience. We write straightforward, proven training for athletes and everyday lifters who want to get stronger, move better and stay that way.</p>
+  <h1 id="headline">Strength That <em>Carries.</em></h1>
+  <p id="about">Spainhour Bros Strength Co. is built on collegiate strength and conditioning experience. We write straightforward, proven training for athletes and everyday lifters who want to get stronger, move better and stay that way.</p>
   <div class="cta"><a class="btn" href="#programs">Shop programs</a><a class="btn alt" href="#online-coaching">Online coaching</a></div>
   <div class="pillars">
     <div><b>Programs</b><p>Day-by-day training plans you can download and start today.</p></div>
@@ -81,13 +81,13 @@ nav a.on{color:var(--or);border-color:var(--or)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
 .card{background:var(--ch);display:flex;flex-direction:column;transition:transform .2s}
 .card:hover{transform:translateY(-4px)}
-.art{position:relative;aspect-ratio:5/4;background:var(--ch2);overflow:hidden;display:grid;place-items:center}
-.art::before{content:"";position:absolute;inset:0 0 0 46%;background:var(--or);clip-path:polygon(30% 0,100% 0,100% 100%,0 100%)}
+.art{position:relative;aspect-ratio:4/3;background:var(--blk);overflow:hidden;container-type:inline-size;outline:1px solid var(--line);outline-offset:-1px}
 .art img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover{position:relative;width:52%;aspect-ratio:8.5/11;background:var(--blk);box-shadow:0 14px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:space-between;padding:10% 9%;border-top:5px solid var(--or)}
-.cover b{font:400 clamp(26px,3vw,36px)/.9 "Bebas Neue",sans-serif;color:var(--paper)}
-.cover small{font:600 11px/1.2 Oswald,sans-serif;color:var(--or)}
-.cover img{width:46%;align-self:end}
+.cv{position:absolute;inset:0;display:grid;grid-template-columns:57.5% 42.5%}
+.cv b{background:var(--blk);display:flex;align-items:center;padding:0 6.5cqw;font:400 var(--fs,20cqw)/.88 "Bebas Neue",Impact,sans-serif;color:var(--paper);text-transform:uppercase;overflow-wrap:normal}
+.cv i{font-style:normal;display:block;width:100%}
+.cv span{background:var(--or);display:grid;place-items:center}
+.cv img{width:82%;height:auto}
 .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tag{font:600 14px Oswald,sans-serif;color:var(--or)}
 .card h3{font-size:34px}
@@ -107,7 +107,6 @@ nav a.on{color:var(--or);border-color:var(--or)}
 <section data-tab="programs" class="page"><div class="wrap">
   <div class="head"><div><span class="kick">Digital downloads</span><h2>Training programs</h2></div><p>Day-by-day PDF programs with sets, reps, tempo and weekly progressions — the same format our athletes train from.</p></div>
   <div class="grid" id="g-programs"></div>
-  <p class="sample">Sample products and prices — replace with your own.</p>
 </div></section>
 
 <section data-tab="apparel" class="page"><div class="wrap">
@@ -189,31 +188,40 @@ footer small{color:var(--mut);font-size:15px}
 </style>
 <footer><div class="wrap"><img src="logo-sm.webp" alt="Spainhour Bros Strength Co." width="75" height="60"><small>© <span id="yr"></span> Spainhour Bros Strength Co. · spainhourbros.com</small></div></footer>
 
+<script src="content.js"></script>
 <script>
 {
-/* ===================== EDIT HERE =====================
-   FORM_ENDPOINT: your Formspree form URL (https://formspree.io/f/xxxxxxx).
-   Coaching requests are emailed to you once this is set.            */
-const FORM_ENDPOINT="";
-
-/* PROGRAMS — link: Stripe Payment Link. photo: optional image file. */
-const PROGRAMS=[
- {name:"Strength Foundation",tag:"12 weeks · 3 days/week",desc:"Build your base on the big lifts with simple, steady progressions.",price:49,link:"",photo:""},
- {name:"Size",tag:"6 weeks · 4 days/week",desc:"Hypertrophy block with tempo and volume laid out week by week.",price:59,link:"",photo:""},
- {name:"Athlete Off-Season",tag:"8 weeks · 4 days/week",desc:"Strength, power and speed work for the off-season athlete.",price:69,link:"",photo:""}
-];
-
-/* APPAREL — add items like this (photo = image file next to index.html):
-   {name:"Logo Tee",tag:"Black · S–2XL",desc:"Heavyweight cotton tee.",price:28,link:"https://buy.stripe.com/...",photo:"tee.jpg"}, */
-const APPAREL=[
-];
-/* ===================================================== */
+const C=window.SITE||{};
+if(!window.SITE)document.body.insertAdjacentHTML("afterbegin",'<p style="margin:0;padding:12px 20px;background:#b3261e;color:#fff;font-weight:600">Site content couldn\'t load: check content.js for a missing quote or comma.</p>');
+const FORM_ENDPOINT=C.formEndpoint||"";
+const PROGRAMS=C.programs||[];
+const APPAREL=C.apparel||[];
 
 const $=s=>document.querySelector(s);
+if(C.headline!=null){$("#headline").textContent=C.headline+" ";const em=document.createElement("em");em.textContent=C.headlineAccent||"";$("#headline").append(em)}
+if(C.about)$("#about").textContent=C.about;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const art=p=>p.photo?`<img class="ph" src="${esc(p.photo)}" alt="${esc(p.name)}">`:`<div class="cover"><small>Spainhour Bros Strength Co.</small><b>${esc(p.name)}</b><img src="logo-sm.webp" alt=""></div>`;
-const card=p=>`<article class="card"><div class="art">${art(p)}</div><div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">$${esc(p.price)}</span>${p.link?`<a class="buy" href="${esc(p.link)}" target="_top" rel="noopener">Buy now</a>`:`<span class="buy soon">Coming soon</span>`}</div></div></article>`;
+const art=p=>{
+ if(p.photo)return `<img class="ph" src="${esc(p.photo)}" alt="${esc(p.name)}">`;
+ return `<div class="cv"><b><i>${esc(p.name)}</i></b><span><img src="logo-black.webp" alt=""></span></div>`;
+};
+const card=p=>`<article class="card"><div class="art">${art(p)}</div><div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">$${esc(String(p.price).replace(/^\$/,""))}</span>${p.link?`<a class="buy" href="${esc(p.link)}" target="_top" rel="noopener">Buy now</a>`:`<span class="buy soon">Coming soon</span>`}</div></div></article>`;
 $("#g-programs").innerHTML=PROGRAMS.map(card).join("");
+function fit(){
+ document.querySelectorAll(".cv b").forEach(b=>{
+  const i=b.firstChild,w=b.clientWidth-parseFloat(getComputedStyle(b).paddingLeft)*2,h=b.clientHeight*.8;
+  if(!w)return;
+  const cq=b.closest(".art").clientWidth/100;
+  for(const wrap of ["nowrap","normal"]){
+   i.style.whiteSpace=wrap;let f=30;
+   while(f>8){b.style.setProperty("--fs",f+"cqw");if(i.scrollWidth<=w+1&&i.offsetHeight<=h)break;f-=.5}
+   if(wrap==="normal"||f>=15)break;
+  }
+ });
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);
+window.addEventListener("hashchange",()=>setTimeout(fit,30));
+new ResizeObserver(()=>fit()).observe(document.body);
 $("#g-apparel").innerHTML=APPAREL.length?`<div class="grid">${APPAREL.map(card).join("")}</div>`
  :`<div class="empty"><img src="logo-sm.webp" alt=""><div><h3>Apparel drops soon</h3><p>Shirts, hoodies and hats are on the way. Check back soon.</p></div></div>`;
 
