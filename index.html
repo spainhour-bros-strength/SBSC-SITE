@@ -152,6 +152,15 @@ a.card:hover .view{color:var(--paper)}
 .incl li::before{content:"";position:absolute;left:20px;top:22px;width:14px;height:14px;background:var(--or);clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
 .incl b{display:block;font:600 19px Oswald,sans-serif}
 .incl span{color:var(--mut)}
+.how{margin-top:56px}
+.how h3{font:400 clamp(40px,5vw,56px)/1 "Bebas Neue",sans-serif;margin:0 0 22px}
+.how ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line)}
+.how li{background:var(--ch);padding:22px 20px 24px;border-top:4px solid var(--or)}
+.how li b{font:400 52px/1 "Bebas Neue",sans-serif;color:var(--or);display:block}
+.how h4{font:600 20px/1.2 Oswald,sans-serif;margin:10px 0 8px}
+.how li p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+@media(max-width:900px){.how ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.how ol{grid-template-columns:minmax(0,1fr)}.how li{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px}.how li b{grid-row:span 2;font-size:44px}.how h4{margin-top:4px}}
 .steps{display:flex;gap:2px;margin-top:24px;background:var(--line)}
 .steps div{flex:1;background:var(--ch2);padding:14px 16px}
 .steps b{font:400 34px/1 "Bebas Neue",sans-serif;color:var(--or);display:block}
@@ -185,7 +194,6 @@ form .btn:hover{background:var(--or);color:#000}
         <li><b>Weekly check-ins</b><span>By email or text — we review your training, adjust the plan and answer questions.</span></li>
         <li><b>Video form review</b><span>Text or email videos of your lifts and get technique feedback.</span></li>
       </ul>
-      <div class="steps"><div><b>1</b><span>Send a request</span></div><div><b>2</b><span>We reach out with pricing</span></div><div><b>3</b><span>Start training</span></div></div>
     </div>
     <form id="req" novalidate>
       <h3>Request coaching</h3>
@@ -206,6 +214,11 @@ form .btn:hover{background:var(--or);color:#000}
       <button class="btn" type="submit" id="send">Send request</button>
       <p class="status" id="status" role="status"></p>
     </form>
+  </div>
+  <div class="how">
+    <span class="kick">The process</span>
+    <h3>How it works</h3>
+    <ol><li><b>1</b><h4>Send a request</h4><p>Fill out the coaching request form with your goals, training experience, schedule and equipment.</p></li><li><b>2</b><h4>We reach out</h4><p>We review your request and contact you by email or text with pricing and next steps.</p></li><li><b>3</b><h4>Get set up</h4><p>Once you're in, we confirm payment and go over your training history, injuries and goals.</p></li><li><b>4</b><h4>Get your program</h4><p>Your custom program arrives as a day-by-day plan with exercises, sets, reps, tempo and weekly progressions.</p></li><li><b>5</b><h4>Train & check in</h4><p>Send weekly check-ins and videos of your lifts by email or text. We adjust your plan as you progress.</p></li></ol>
   </div>
 </div></section>
 
