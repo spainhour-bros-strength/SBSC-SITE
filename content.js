@@ -78,6 +78,6 @@ window.SITE = {
 
   /* ---------- ONLINE COACHING FORM ----------
      Your Formspree link, e.g. "https://formspree.io/f/abcd1234". Leave "" until you have one. */
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/mrpkqgyy",
 
 };
