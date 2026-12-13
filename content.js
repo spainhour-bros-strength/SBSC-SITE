@@ -69,14 +69,14 @@ window.SITE = {
   ],
 
   /* ---------- APPAREL ----------
-     photo: upload the image to GitHub next to index.html, then put its exact file name here (e.g. "tee.jpg").
+     photo: an image link (e.g. the Printify mockup link), or upload the image to GitHub next to index.html and put its exact file name here (e.g. "tee.jpg").
      Leave this list empty [ ] to show "Apparel drops soon".
      Example:
      { name: "Logo Tee", tag: "Black · S–2XL", desc: "Heavyweight cotton tee.", price: "28.00", link: "", photo: "tee.jpg" },  */
   apparel: [
-    { name: "Spainhour Bros Strength Co. Training Hoodie", tag: "Hoodie", desc: "Training hoodie with the full Spainhour Bros Strength Co. logo.", price: "50.00", link: "https://spainhourbros.printify.me/product/32498478", photo: "" },
-    { name: "SB Logo Athletic Training Hoodie", tag: "Hoodie", desc: "Athletic training hoodie with the SB logo.", price: "50.00", link: "https://spainhourbros.printify.me/product/32498386", photo: "" },
-    { name: "Barbell Logo Training Hoodie", tag: "Hoodie", desc: "Training hoodie with the barbell logo.", price: "50.00", link: "https://spainhourbros.printify.me/product/32495477", photo: "" },
+    { name: "Spainhour Bros Strength Co. Training Hoodie", tag: "Hoodie", desc: "Training hoodie with the full Spainhour Bros Strength Co. logo.", price: "50.00", link: "https://spainhourbros.printify.me/product/32498478", photo: "https://images-api.printify.com/mockup/6aba9e4fdfd415816c0ba078/68053/99231/spainhour-bros-strength-co-training-hoodie.jpg?camera_label=front&revision=1790615186380&s=800" },
+    { name: "SB Logo Athletic Training Hoodie", tag: "Hoodie", desc: "Athletic training hoodie with the SB logo.", price: "50.00", link: "https://spainhourbros.printify.me/product/32498386", photo: "https://images-api.printify.com/mockup/6aba9d8d80b481e6bc017464/68053/99231/sb-logo-athletic-training-hoodie.jpg?camera_label=front&revision=1790614977868&s=800" },
+    { name: "Barbell Logo Training Hoodie", tag: "Hoodie", desc: "Training hoodie with the barbell logo.", price: "50.00", link: "https://spainhourbros.printify.me/product/32495477", photo: "https://images-api.printify.com/mockup/6aba84fac1696ad2d100972d/68053/99231/barbell-logo-training-hoodie.jpg?camera_label=front&revision=1790701826943&s=800" },
   ],
 
   /* Link to the full apparel store (shows a "Shop the full store" button under the apparel). Leave "" to hide. */
