@@ -141,7 +141,7 @@ a.card:hover .view{color:var(--paper)}
 <section data-tab="program" class="page"><div class="wrap" id="pd"></div></section>
 
 <section data-tab="apparel" class="page"><div class="wrap">
-  <div class="head"><div><span class="kick">Wear the brand</span><h2>Apparel</h2></div><p>Size is chosen at checkout.</p></div>
+  <div class="head"><div><span class="kick">Wear the brand</span><h2>Apparel</h2></div><p>Size and color are chosen at checkout. Orders are printed and shipped through our Printify store.</p></div>
   <div id="g-apparel"></div>
 </div></section>
 
@@ -152,6 +152,7 @@ a.card:hover .view{color:var(--paper)}
 .incl li::before{content:"";position:absolute;left:20px;top:22px;width:14px;height:14px;background:var(--or);clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
 .incl b{display:block;font:600 19px Oswald,sans-serif}
 .incl span{color:var(--mut)}
+.store-cta{margin-top:28px;text-align:center}
 .how{margin-top:56px}
 .how h3{font:400 clamp(40px,5vw,56px)/1 "Bebas Neue",sans-serif;margin:0 0 22px}
 .how ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line)}
@@ -284,7 +285,7 @@ function fit(){
 (document.fonts?document.fonts.ready:Promise.resolve()).then(fit);
 window.addEventListener("hashchange",()=>setTimeout(fit,30));
 new ResizeObserver(()=>fit()).observe(document.body);
-$("#g-apparel").innerHTML=APPAREL.length?`<div class="grid">${APPAREL.map(card).join("")}</div>`
+$("#g-apparel").innerHTML=APPAREL.length?`<div class="grid">${APPAREL.map(card).join("")}</div>${C.apparelStore?`<div class="store-cta"><a class="btn" href="${esc(C.apparelStore)}" target="_top" rel="noopener">Shop the full store →</a></div>`:""}`
  :`<div class="empty"><img src="logo-sm.webp" alt=""><div><h3>Apparel drops soon</h3><p>Shirts, hoodies and hats are on the way. Check back soon.</p></div></div>`;
 
 const tabs=["home","programs","apparel","online-coaching"];

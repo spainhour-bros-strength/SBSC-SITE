@@ -74,7 +74,13 @@ window.SITE = {
      Example:
      { name: "Logo Tee", tag: "Black · S–2XL", desc: "Heavyweight cotton tee.", price: "28.00", link: "", photo: "tee.jpg" },  */
   apparel: [
+    { name: "Spainhour Bros Strength Co. Training Hoodie", tag: "Hoodie", desc: "Training hoodie with the full Spainhour Bros Strength Co. logo.", price: "50.00", link: "https://spainhourbros.printify.me/product/32498478", photo: "" },
+    { name: "SB Logo Athletic Training Hoodie", tag: "Hoodie", desc: "Athletic training hoodie with the SB logo.", price: "50.00", link: "https://spainhourbros.printify.me/product/32498386", photo: "" },
+    { name: "Barbell Logo Training Hoodie", tag: "Hoodie", desc: "Training hoodie with the barbell logo.", price: "50.00", link: "https://spainhourbros.printify.me/product/32495477", photo: "" },
   ],
+
+  /* Link to the full apparel store (shows a "Shop the full store" button under the apparel). Leave "" to hide. */
+  apparelStore: "https://spainhourbros.printify.me/",
 
   /* ---------- ONLINE COACHING FORM ----------
      Your Formspree link, e.g. "https://formspree.io/f/abcd1234". Leave "" until you have one. */
