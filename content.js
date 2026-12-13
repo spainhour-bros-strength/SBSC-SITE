@@ -85,7 +85,7 @@ window.SITE = {
   /* ---------- INSTAGRAM ----------
      Full link to your Instagram page, e.g. "https://www.instagram.com/yourhandle/".
      Shows a "Follow Us On Instagram" button at the bottom of every page. Leave "" to hide it. */
-  instagram: "",
+  instagram: "https://www.instagram.com/spainhourbrosstrengthco/",
 
   /* ---------- ONLINE COACHING FORM ----------
      Your Formspree link, e.g. "https://formspree.io/f/abcd1234". Leave "" until you have one. */
