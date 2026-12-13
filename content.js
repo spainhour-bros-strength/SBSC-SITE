@@ -82,6 +82,11 @@ window.SITE = {
   /* Link to the full apparel store (shows a "Shop the full store" button under the apparel). Leave "" to hide. */
   apparelStore: "https://spainhourbros.printify.me/",
 
+  /* ---------- INSTAGRAM ----------
+     Full link to your Instagram page, e.g. "https://www.instagram.com/yourhandle/".
+     Shows a "Follow Us On Instagram" button at the bottom of every page. Leave "" to hide it. */
+  instagram: "",
+
   /* ---------- ONLINE COACHING FORM ----------
      Your Formspree link, e.g. "https://formspree.io/f/abcd1234". Leave "" until you have one. */
   formEndpoint: "https://formspree.io/f/mrpkqgyy",

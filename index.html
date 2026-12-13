@@ -228,16 +228,21 @@ form .btn:hover{background:var(--or);color:#000}
 
 <style>
 footer{background:#0c0c0c;border-top:4px solid var(--or)}
+footer .ig{display:flex;align-items:center;justify-content:center;gap:14px;padding:30px 20px;background:#111;border-bottom:1px solid var(--line);color:var(--paper);text-decoration:none;font:400 clamp(28px,4vw,40px)/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+footer .ig[hidden]{display:none}
+footer .ig svg{color:var(--or);width:clamp(30px,4vw,40px);height:auto;transition:transform .2s}
+footer .ig:hover{color:var(--or)}footer .ig:hover svg{transform:scale(1.12)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;padding-block:28px}
 footer img{height:60px;width:auto}
 footer small{color:var(--mut);font-size:15px}
 </style>
-<footer><div class="wrap"><img src="logo-sm.webp" alt="Spainhour Bros Strength Co." width="75" height="60"><small>© <span id="yr"></span> Spainhour Bros Strength Co. · spainhourbros.com</small></div></footer>
+<footer><a id="ig" class="ig" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg><span>Follow Us On Instagram</span></a><div class="wrap"><img src="logo-sm.webp" alt="Spainhour Bros Strength Co." width="75" height="60"><small>© <span id="yr"></span> Spainhour Bros Strength Co. · spainhourbros.com</small></div></footer>
 
 <script>document.write('<script src="content.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 {
 const C=window.SITE||{};
+{const ig=document.getElementById("ig");if(C.instagram){ig.href=C.instagram;ig.hidden=false}}
 if(!window.SITE)document.body.insertAdjacentHTML("afterbegin",'<p style="margin:0;padding:12px 20px;background:#b3261e;color:#fff;font-weight:600">Site content couldn\'t load: check content.js for a missing quote or comma.</p>');
 const FORM_ENDPOINT=C.formEndpoint||"";
 const PROGRAMS=C.programs||[];
