@@ -28,6 +28,8 @@ Everything you'll normally change lives in **`content.js`**: the headline, the a
 2. Edit `content.js` and add a line inside `apparel: [ ]`:
    `{ name: "Logo Tee", tag: "Black · S–2XL", desc: "Heavyweight cotton tee.", price: "28.00", link: "", photo: "tee.jpg" },`
 
+**Change a sample session:** each program page shows one real training day under "Sample session." These live in **`samples.js`**, one block per program. The `for:` name must match the program's name in `content.js`. Delete a block to hide that program's sample.
+
 **Connect the coaching form:** paste your Formspree link into `formEndpoint: ""`.
 
 ## If something breaks
@@ -40,6 +42,7 @@ open `content.js` → **History** (clock icon) → open the last working version
 | File | What it is |
 |---|---|
 | `content.js` | **All editable content** |
+| `samples.js` | Sample session shown on each program page |
 | `index.html` | Page layout and design (don't edit) |
 | `logo.webp`, `logo-sm.webp`, `logo-black.webp` | Logos |
 | `CNAME` | Connects the site to spainhourbros.com (don't edit or delete) |

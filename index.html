@@ -135,6 +135,51 @@ nav a.on{color:var(--or);border-color:var(--or)}
 .more{margin-top:72px}
 .more h2{font-size:44px;margin-bottom:20px}
 @media(max-width:860px){.pd-top,.pd-body{grid-template-columns:minmax(0,1fr)}.pd-top{gap:26px}}
+.pd-peek{background:none;border:0;padding:0;min-height:44px;font:600 16px Oswald,sans-serif;color:var(--mut);text-decoration:underline;text-underline-offset:4px}
+.pd-peek:hover{color:var(--or)}
+/* sample session sheet (styled like the PDF day page) */
+.sx{margin-top:64px;scroll-margin-top:130px}
+.sx-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px;margin-bottom:22px}
+.sx-head h2{font-size:clamp(40px,5vw,56px)}
+.sx-head p{color:var(--mut);max-width:34em;margin:0}
+.sheet{background:var(--paper);color:var(--blk);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.sh-top{background:#0c0c0c;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid #2a2a2a}
+.sh-top small{display:block;font:600 12px/1.2 Oswald,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+.sh-top h3{font-size:clamp(44px,6vw,62px);color:var(--paper);letter-spacing:.03em;margin-top:2px}
+.sh-top h3 span{color:var(--or);margin-left:10px}
+.sh-mark{border:2px solid var(--or);padding:6px 16px 2px;font:400 clamp(20px,2.6vw,28px)/1 "Bebas Neue",sans-serif;letter-spacing:.14em;color:var(--paper);text-align:center;text-transform:uppercase}
+.wk-tabs{display:flex;background:#141414;gap:2px;padding:0 28px}
+.wk-tabs button{flex:1;max-width:170px;min-height:46px;border:0;background:#262626;color:#bdb7b0;font:600 15px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-top:3px solid transparent}
+.wk-tabs button:hover{color:var(--paper)}
+.wk-tabs button[aria-selected=true]{background:var(--paper);color:var(--blk);border-top-color:var(--or)}
+.sh-scroll{overflow-x:auto;padding:8px 28px 0}
+.sh-tbl{width:100%;border-collapse:collapse;min-width:560px;animation:in .2s ease}
+.sh-tbl th{font:500 12px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6B6560;text-align:center;padding:12px 8px 8px;border-bottom:2px solid var(--blk);white-space:nowrap}
+.sh-tbl th:first-child{text-align:left;padding-left:12px}
+.sh-tbl td{border-bottom:1px solid #D6D0C8;text-align:center;padding:9px 8px;font-size:17px;color:#6B6560;line-height:1.15}
+.sh-tbl tbody tr:nth-child(even) td:not(.ex){background:#F1EDE7}
+.sh-tbl td.ex{background:#fff;text-align:left;padding:9px 12px;border-right:1px solid #E4DFD8;width:38%}
+.exw{display:flex;align-items:center;gap:12px}
+.exw b{font:400 24px/1 "Bebas Neue",sans-serif;color:var(--or);min-width:30px}
+.exw span{font-weight:600;font-size:17px;color:#232323}
+.exw em{display:block;font:600 11.5px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#E14A12;text-transform:uppercase;font-style:normal;margin-top:3px}
+tr.sub .exw{padding-left:20px}
+tr.sub .exw b{font-size:20px;color:#c9c2b9;min-width:18px}
+tr.sub .exw span{font-weight:500;color:#4a4540}
+.sh-tbl td.n{font-weight:600;color:#232323;font-size:18px}
+.sh-tbl td.r{font-weight:700;color:#141414;font-size:20px}
+.sh-tbl td.r.sm{font-size:16px}
+.sh-tbl td.t{font-size:16px}
+.sh-tbl td.wt{width:76px;vertical-align:bottom;padding-bottom:10px}
+.sh-tbl td.wt i{display:block;margin:0 auto;width:70%;border-bottom:1px solid #B9B2A9}
+.sh-tbl td.off{color:#B9B2A9}
+.sh-ft{display:flex;align-items:center;gap:16px;padding:16px 28px 18px}
+.sh-ft i{flex:1;height:1px;background:#E4DFD8}
+.sh-ft span{font:500 11px Oswald,sans-serif;letter-spacing:.24em;color:#6B6560;text-transform:uppercase}
+.sx-note{color:var(--mut);font-size:16px;margin:14px 0 0}
+.exw small{display:none}
+@media(max-width:600px){.sh-tbl{min-width:0}.sh-tbl td.t,.sh-tbl th.t,.sh-tbl td.wt,.sh-tbl th.wt{display:none}.sh-tbl td.ex{width:auto}.exw small{display:block;font-size:14px;color:#6B6560;margin-top:3px}.exw b{font-size:21px;min-width:26px}.exw span{font-size:16px}.sh-tbl td.r{font-size:18px}.sh-tbl td.r.sm{font-size:14px}.sh-tbl td.n,.sh-tbl td.r{width:52px}.sh-ft span{letter-spacing:.12em;font-size:10px}}
+@media(max-width:560px){.sh-top,.sh-scroll,.sh-ft{padding-left:16px;padding-right:16px}.wk-tabs{padding:0 16px}.wk-tabs button{letter-spacing:.06em;font-size:14px}.sh-mark{display:none}}
 a.card{text-decoration:none;color:inherit}
 .view{font:700 16px Oswald,sans-serif;color:var(--or)}
 a.card:hover .view{color:var(--paper)}
@@ -238,7 +283,7 @@ footer small{color:var(--mut);font-size:15px}
 </style>
 <footer><a id="ig" class="ig" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg><span>Follow Us On Instagram</span></a><div class="wrap"><img src="logo-sm.webp" alt="Spainhour Bros Strength Co." width="75" height="60"><small>© <span id="yr"></span> Spainhour Bros Strength Co. · spainhourbros.com</small></div></footer>
 
-<script>document.write('<script src="content.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="content.js?v='+Date.now()+'"><\/script><script src="samples.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 {
 const C=window.SITE||{};
@@ -263,14 +308,50 @@ const buyBtn=p=>p.link?`<a class="buy" href="${esc(p.link)}" target="_top" rel="
 const pcard=p=>`<a class="card" href="#program-${slug(p)}"><div class="art">${art(p)}</div><div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">${money(p)}</span><span class="view">View program →</span></div></div></a>`;
 $("#g-programs").innerHTML=PROGRAMS.map(pcard).join("");
 const DEF_INCL=["Day-by-day PDF program, one page per workout","Sets, reps and tempo for every exercise","A column to log your weights each week","Instant download after checkout"];
+const SAMPLES=window.SAMPLES||[];
+const sampleFor=p=>SAMPLES.find(s=>s.for===p.name);
+function sampleRows(s,wi){
+ const extra=s.cols.length-2;
+ return s.ex.map(e=>{
+  const w=e.w&&e.w[wi];
+  const name=`<td class="ex"><div class="exw"><b>${e.sub?"+":esc(e.l||"")}</b><span>${esc(e.n)}${e.note?`<em>${esc(e.note)}</em>`:""}${w&&extra?(m=>m?`<small>${m}</small>`:"")(s.cols.slice(2).map((c,i)=>w[i+2]&&w[i+2]!=="N/A"?esc(c)+": "+esc(w[i+2]):"").filter(Boolean).join(" · ")):""}</span></div></td>`;
+  const cells=w?`<td class="n">${esc(w[0])}</td><td class="r${String(w[1]).length>6?" sm":""}">${esc(w[1])}</td>${Array.from({length:extra},(_,i)=>`<td class="t">${esc(w[i+2]||"")}</td>`).join("")}<td class="wt"><i></i></td>`
+   :`<td class="off" colspan="${s.cols.length+1}">—</td>`;
+  return `<tr${e.sub?' class="sub"':""}>${name}${cells}</tr>`;
+ }).join("");
+}
+function sampleSheet(s,p){
+ return `<section class="sx" id="sx" aria-labelledby="sx-h">
+ <div class="sx-head"><div><span class="kick">See inside</span><h2 id="sx-h">Sample session</h2></div><p>A real training day from ${esc(p.name)}. Switch weeks to see how the work progresses.</p></div>
+ <div class="sheet">
+  <div class="sh-top"><div><small>${esc(s.kicker||"")}</small><h3>Day<span>${esc(s.day)}</span></h3></div><div class="sh-mark">${esc(p.name)}</div></div>
+  <div class="wk-tabs" role="tablist" aria-label="Week">${s.weeks.map((w,i)=>`<button type="button" role="tab" data-w="${i}" aria-selected="${i===0}">${esc(w)}</button>`).join("")}</div>
+  <div class="sh-scroll"><table class="sh-tbl"><thead><tr><th>Exercise</th>${s.cols.map((c,i)=>`<th${i>1?' class="t"':""}>${esc(c)}</th>`).join("")}<th class="wt">WT</th></tr></thead><tbody>${sampleRows(s,0)}</tbody></table></div>
+  <div class="sh-ft"><i></i><span>${esc(p.name)} training program · Day ${esc(s.day)}</span></div>
+ </div>
+ <p class="sx-note">In the PDF, every training day gets its own page like this, with all ${s.weeks.length} weeks side by side and a WT column to log your weights.</p>
+ </section>`;
+}
+document.getElementById("pd").addEventListener("click",e=>{
+ const peek=e.target.closest(".pd-peek");
+ if(peek){document.getElementById("sx").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
+ const b=e.target.closest(".wk-tabs button");if(!b)return;
+ const p=PROGRAMS.find(x=>"program-"+slug(x)===location.hash.slice(1)),s=p&&sampleFor(p);if(!s)return;
+ b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ const t=document.querySelector(".sh-tbl"),tb=t.tBodies[0];
+ tb.innerHTML=sampleRows(s,+b.dataset.w);
+ t.style.animation="none";t.offsetWidth;t.style.animation="";
+});
 function detail(p){
  const stats=[["Length",p.length],["Days per week",p.days],["Level",p.level],["Equipment",p.equipment]].filter(x=>x[1]);
  const incl=(p.includes&&p.includes.length?p.includes:DEF_INCL);
  const others=PROGRAMS.filter(x=>x!==p);
  const paras=String(p.about||p.desc||"").split(/\n+/).filter(Boolean);
+ const smp=sampleFor(p);
  return `<a class="pd-back" href="#programs">← All programs</a>
- <div class="pd-top"><div class="art">${art(p)}</div><div><span class="kick">${esc(p.tag||"")}</span><h1>${esc(p.name)}</h1><p class="lead">${esc(p.desc||"")}</p><div class="pd-buy"><span class="price">${money(p)}</span>${buyBtn(p)}</div></div></div>
+ <div class="pd-top"><div class="art">${art(p)}</div><div><span class="kick">${esc(p.tag||"")}</span><h1>${esc(p.name)}</h1><p class="lead">${esc(p.desc||"")}</p><div class="pd-buy"><span class="price">${money(p)}</span>${buyBtn(p)}${smp?`<button type="button" class="pd-peek">See a sample session ↓</button>`:""}</div></div></div>
  ${stats.length?`<div class="stats">${stats.map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>`:""}
+ ${smp?sampleSheet(smp,p):""}
  <div class="pd-body"><div><h2>About the program</h2>${paras.map(t=>`<p>${esc(t)}</p>`).join("")}
  ${p.phases&&p.phases.length?`<h2 style="margin-top:28px">Phases</h2><div class="phases">${p.phases.map(ph=>`<div><b>${esc(ph.name||"")}</b><span>${esc(ph.weeks||"")}</span>${ph.focus?`<p>${esc(ph.focus)}</p>`:""}</div>`).join("")}</div>`:""}</div>
  <div><h2>What you get</h2><ul class="incl" style="margin-top:0">${incl.map(t=>`<li><b>${esc(t)}</b></li>`).join("")}</ul></div></div>
