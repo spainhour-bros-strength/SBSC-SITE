@@ -148,11 +148,7 @@ nav a.on{color:var(--or);border-color:var(--or)}
 .sh-top h3{font-size:clamp(44px,6vw,62px);color:var(--paper);letter-spacing:.03em;margin-top:2px}
 .sh-top h3 span{color:var(--or);margin-left:10px}
 .sh-mark{border:2px solid var(--or);padding:6px 16px 2px;font:400 clamp(20px,2.6vw,28px)/1 "Bebas Neue",sans-serif;letter-spacing:.14em;color:var(--paper);text-align:center;text-transform:uppercase}
-.wk-tabs{display:flex;background:#141414;gap:2px;padding:0 28px}
-.wk-tabs button{flex:1;max-width:170px;min-height:46px;border:0;background:#262626;color:#bdb7b0;font:600 15px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-top:3px solid transparent}
-.wk-tabs button:hover{color:var(--paper)}
-.wk-tabs button[aria-selected=true]{background:var(--paper);color:var(--blk);border-top-color:var(--or)}
-.sh-scroll{overflow-x:auto;padding:8px 28px 0}
+.sh-scroll{overflow-x:auto;padding:8px 28px 0;border-top:4px solid var(--or)}
 .sh-tbl{width:100%;border-collapse:collapse;min-width:560px;animation:in .2s ease}
 .sh-tbl th{font:500 12px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6B6560;text-align:center;padding:12px 8px 8px;border-bottom:2px solid var(--blk);white-space:nowrap}
 .sh-tbl th:first-child{text-align:left;padding-left:12px}
@@ -179,7 +175,7 @@ tr.sub .exw span{font-weight:500;color:#4a4540}
 .sx-note{color:var(--mut);font-size:16px;margin:14px 0 0}
 .exw small{display:none}
 @media(max-width:600px){.sh-tbl{min-width:0}.sh-tbl td.t,.sh-tbl th.t,.sh-tbl td.wt,.sh-tbl th.wt{display:none}.sh-tbl td.ex{width:auto}.exw small{display:block;font-size:14px;color:#6B6560;margin-top:3px}.exw b{font-size:21px;min-width:26px}.exw span{font-size:16px}.sh-tbl td.r{font-size:18px}.sh-tbl td.r.sm{font-size:14px}.sh-tbl td.n,.sh-tbl td.r{width:52px}.sh-ft span{letter-spacing:.12em;font-size:10px}}
-@media(max-width:560px){.sh-top,.sh-scroll,.sh-ft{padding-left:16px;padding-right:16px}.wk-tabs{padding:0 16px}.wk-tabs button{letter-spacing:.06em;font-size:14px}.sh-mark{display:none}}
+@media(max-width:560px){.sh-top,.sh-scroll,.sh-ft{padding-left:16px;padding-right:16px}.sh-mark{display:none}}
 a.card{text-decoration:none;color:inherit}
 .view{font:700 16px Oswald,sans-serif;color:var(--or)}
 a.card:hover .view{color:var(--paper)}
@@ -310,10 +306,10 @@ $("#g-programs").innerHTML=PROGRAMS.map(pcard).join("");
 const DEF_INCL=["Day-by-day PDF program, one page per workout","Sets, reps and tempo for every exercise","A column to log your weights each week","Instant download after checkout"];
 const SAMPLES=window.SAMPLES||[];
 const sampleFor=p=>SAMPLES.find(s=>s.for===p.name);
-function sampleRows(s,wi){
+function sampleRows(s){
  const extra=s.cols.length-2;
  return s.ex.map(e=>{
-  const w=e.w&&e.w[wi];
+  const w=e.s;
   const name=`<td class="ex"><div class="exw"><b>${e.sub?"+":esc(e.l||"")}</b><span>${esc(e.n)}${e.note?`<em>${esc(e.note)}</em>`:""}${w&&extra?(m=>m?`<small>${m}</small>`:"")(s.cols.slice(2).map((c,i)=>w[i+2]&&w[i+2]!=="N/A"?esc(c)+": "+esc(w[i+2]):"").filter(Boolean).join(" · ")):""}</span></div></td>`;
   const cells=w?`<td class="n">${esc(w[0])}</td><td class="r${String(w[1]).length>6?" sm":""}">${esc(w[1])}</td>${Array.from({length:extra},(_,i)=>`<td class="t">${esc(w[i+2]||"")}</td>`).join("")}<td class="wt"><i></i></td>`
    :`<td class="off" colspan="${s.cols.length+1}">—</td>`;
@@ -322,25 +318,18 @@ function sampleRows(s,wi){
 }
 function sampleSheet(s,p){
  return `<section class="sx" id="sx" aria-labelledby="sx-h">
- <div class="sx-head"><div><span class="kick">See inside</span><h2 id="sx-h">Sample session</h2></div><p>A real training day from ${esc(p.name)}. Switch weeks to see how the work progresses.</p></div>
+ <div class="sx-head"><div><span class="kick">See inside</span><h2 id="sx-h">Sample session</h2></div><p>A real training session from ${esc(p.name)}, exactly as it's laid out in the program.</p></div>
  <div class="sheet">
   <div class="sh-top"><div><small>${esc(s.kicker||"")}</small><h3>Day<span>${esc(s.day)}</span></h3></div><div class="sh-mark">${esc(p.name)}</div></div>
-  <div class="wk-tabs" role="tablist" aria-label="Week">${s.weeks.map((w,i)=>`<button type="button" role="tab" data-w="${i}" aria-selected="${i===0}">${esc(w)}</button>`).join("")}</div>
-  <div class="sh-scroll"><table class="sh-tbl"><thead><tr><th>Exercise</th>${s.cols.map((c,i)=>`<th${i>1?' class="t"':""}>${esc(c)}</th>`).join("")}<th class="wt">WT</th></tr></thead><tbody>${sampleRows(s,0)}</tbody></table></div>
+  <div class="sh-scroll"><table class="sh-tbl"><thead><tr><th>Exercise</th>${s.cols.map((c,i)=>`<th${i>1?' class="t"':""}>${esc(c)}</th>`).join("")}<th class="wt">WT</th></tr></thead><tbody>${sampleRows(s)}</tbody></table></div>
   <div class="sh-ft"><i></i><span>${esc(p.name)} training program · Day ${esc(s.day)}</span></div>
  </div>
- <p class="sx-note">In the PDF, every training day gets its own page like this, with all ${s.weeks.length} weeks side by side and a WT column to log your weights.</p>
+ <p class="sx-note">The full PDF has a page like this for every training day, with a WT column to log your weights.</p>
  </section>`;
 }
 document.getElementById("pd").addEventListener("click",e=>{
  const peek=e.target.closest(".pd-peek");
  if(peek){document.getElementById("sx").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
- const b=e.target.closest(".wk-tabs button");if(!b)return;
- const p=PROGRAMS.find(x=>"program-"+slug(x)===location.hash.slice(1)),s=p&&sampleFor(p);if(!s)return;
- b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));
- const t=document.querySelector(".sh-tbl"),tb=t.tBodies[0];
- tb.innerHTML=sampleRows(s,+b.dataset.w);
- t.style.animation="none";t.offsetWidth;t.style.animation="";
 });
 function detail(p){
  const stats=[["Length",p.length],["Days per week",p.days],["Level",p.level],["Equipment",p.equipment]].filter(x=>x[1]);
