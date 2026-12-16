@@ -43,7 +43,7 @@ window.SITE = {
       includes: [],
     },
     {
-      name: "Big 6", tag: "PDF program", price: "29.99", link: "https://buy.stripe.com/14A6oH8ho1l7arKdeA5EY01",
+      name: "Big 6", tag: "Strength & hypertrophy", price: "29.99", link: "https://buy.stripe.com/14A6oH8ho1l7arKdeA5EY01",
       desc: "Strength program built around six big lifts.",
       length: "3-6 Weeks", days: "3-6 days per week", level: "Intermediate", equipment: "Full Gym Access",
       about: "",
@@ -51,7 +51,7 @@ window.SITE = {
       includes: [],
     },
     {
-      name: "Summer Arc", tag: "PDF program", price: "29.99", link: "https://buy.stripe.com/aFa3cv8hoe7TbvOcaw5EY03",
+      name: "Summer Arc", tag: "Strength & conditioning", price: "29.99", link: "https://buy.stripe.com/aFa3cv8hoe7TbvOcaw5EY03",
       desc: "A summer training block to build strength and conditioning.",
       length: "", days: "", level: "", equipment: "",
       about: "",
@@ -59,7 +59,7 @@ window.SITE = {
       includes: [],
     },
     {
-      name: "Foundational Strength", tag: "PDF program", price: "29.99", link: "https://buy.stripe.com/7sYfZheFM7JveI0b6s5EY02",
+      name: "Foundational Strength", tag: "Basic Strength", price: "29.99", link: "https://buy.stripe.com/7sYfZheFM7JveI0b6s5EY02",
       desc: "Build your base on the fundamental lifts with simple, steady progressions.",
       length: "4 Weeks", days: "4", level: "Beginner", equipment: "Full Gym Access",
       about: "",
