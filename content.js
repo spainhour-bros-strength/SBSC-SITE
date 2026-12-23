@@ -53,7 +53,7 @@ window.SITE = {
     {
       name: "Summer Arc", tag: "Strength & conditioning", price: "29.99", link: "https://buy.stripe.com/aFa3cv8hoe7TbvOcaw5EY03",
       desc: "A summer training block to build strength and conditioning.",
-      length: "", days: "", level: "", equipment: "",
+      length: "4 Weeks", days: "5", level: "Intermediate", equipment: "Full Gym Access",
       about: "",
       phases: [],
       includes: [],
