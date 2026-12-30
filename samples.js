@@ -73,4 +73,20 @@ window.SAMPLES = [
     ],
   },
 
+  {
+    for: "Season of Strength",
+    day: "1", kicker: "Phase 1 · Week 1 · Upper Body Push",
+    cols: ["Sets", "Reps", "Tempo"],
+    ex: [
+      { l: "1", n: "Bench Press", note: "Plus 1 warm-up set of 5", s: [4, "6", "4-0-1"] },
+      { l: "2", n: "DB Incline Bench Press", s: [3, "8", "3-0-1"] },
+      { l: "3", n: "Tricep Dips", s: [3, "8", ""] },
+      { l: "4A", n: "DB Shoulder Press", s: [3, "8", "3-0-1"] },
+      { l: "4B", n: "Cable Face Pulls", s: [3, "12", ""] },
+      { l: "5A", n: "Close Grip Bench Press", s: [3, "10", ""] },
+      { l: "5B", n: "DB Lateral Raises", s: [3, "12", ""] },
+      { l: "6", n: "Tricep Rope Pushdowns", s: [5, "10", ""] },
+    ],
+  },
+
 ];

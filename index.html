@@ -304,8 +304,8 @@ const $=s=>document.querySelector(s);
 if(C.headline!=null){$("#headline").textContent=C.headline+" ";const em=document.createElement("em");em.textContent=C.headlineAccent||"";$("#headline").append(em)}
 if(C.about)$("#about").textContent=C.about;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-/* short names stay on one line; longer ones go one word per line */
-const coverLines=n=>String(n).length<=6?[n]:String(n).split(/\s+/);
+/* short names stay on one line; longer ones go one word per line ("of" stays with the word before it) */
+const coverLines=n=>String(n).length<=6?[n]:String(n).replace(/\s+of\s+/gi,"\u00a0of ").split(/ +/);
 const art=p=>{
  if(p.photo)return `<img class="ph" src="${esc(p.photo)}" alt="${esc(p.name)}">`;
  return `<div class="cv"><div class="kk">${esc(p.tag||"")}${p.length?`<em>${esc(p.length)}</em>`:""}</div><img class="lg" src="logo-black.webp" alt="">${p.phases&&p.phases.length?`<div class="ph2">${p.phases.map(h=>`<div><span>${esc(h.name||"")}</span><span>${esc(h.weeks||"")}</span></div>`).join("")}</div>`:""}<b>${coverLines(p.name).map(l=>`<i>${esc(l)}</i>`).join(" ")}</b></div>`;
