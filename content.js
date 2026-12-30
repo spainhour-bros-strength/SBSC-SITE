@@ -68,7 +68,7 @@ window.SITE = {
     },
     {
       name: "Season of Strength", tag: "Strength & hypertrophy", price: "29.99", link: "https://buy.stripe.com/cNi00jeFM6Fr8jCeiE5EY04",
-      desc: "An 8-week progressive training block.",
+      desc: "An 8-week hypertrophy & bodybuilding program.",
       length: "8 Weeks", days: "5-6", level: "Intermediate", equipment: "Full Gym Access",
       about: "Season of Strength is an 8-week strength and hypertrophy program split into two 4-week phases. The bench press, squat, deadlift and overhead press anchor the week, with accessory work built around them. Every workout lays out the exercises, sets and reps week by week, with tempo on the key lifts, so you always know exactly what to do.",
       phases: [
