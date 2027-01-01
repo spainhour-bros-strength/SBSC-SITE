@@ -45,6 +45,7 @@ nav a.on{color:var(--or);border-color:var(--or)}
   <a class="brand" href="#home"><img src="logo-sm.webp?v=2" alt="" width="64" height="46"><span>Spainhour Bros Strength Co.</span></a>
   <nav id="nav"><a href="#home">Home</a><a href="#programs">Programs</a><a href="#apparel">Apparel</a><a href="#online-coaching">Online Coaching</a></nav>
 </div></header>
+<a id="sale" class="sale" href="#programs" hidden><b></b> <span></span></a>
 
 <main>
 
@@ -108,6 +109,12 @@ nav a.on{color:var(--or);border-color:var(--or)}
 .price{font:400 38px/1 "Bebas Neue",sans-serif}
 .buy{background:var(--or);color:#000;text-decoration:none;font:700 16px Oswald,sans-serif;min-height:46px;padding:0 22px;display:inline-flex;align-items:center;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .buy:hover{background:var(--paper)}
+.sale{display:block;background:var(--or);color:#000;text-align:center;text-decoration:none;padding:12px 20px;font:600 17px/1.35 Oswald,sans-serif}
+.sale[hidden]{display:none}
+.sale b{font-weight:700}
+.sale:hover b{text-decoration:underline}
+.pd-sale{margin-top:22px;padding:18px 20px;background:var(--ch);border-left:5px solid var(--or)}
+.pd-sale p{margin:12px 0 0;color:#cfc9c3;font-size:17px}
 .buy.soon{background:var(--ch2);color:var(--mut);pointer-events:none}
 .sample{font-size:15px;color:var(--mut);margin-top:16px}
 .empty{background:var(--ch);border-left:5px solid var(--or);padding:40px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
@@ -299,6 +306,9 @@ if(!window.SITE)document.body.insertAdjacentHTML("afterbegin",'<p style="margin:
 const FORM_ENDPOINT=C.formEndpoint||"";
 const PROGRAMS=C.programs||[];
 const APPAREL=C.apparel||[];
+const SALE=C.sale||{};
+const saleOn=()=>!!SALE.on&&Date.now()<Date.parse(SALE.ends);
+{const b=document.getElementById("sale");if(saleOn()){b.querySelector("b").textContent=SALE.banner||"";b.querySelector("span").textContent=SALE.bannerNote||"";b.hidden=false}}
 
 const $=s=>document.querySelector(s);
 if(C.headline!=null){$("#headline").textContent=C.headline+" ";const em=document.createElement("em");em.textContent=C.headlineAccent||"";$("#headline").append(em)}
@@ -314,6 +324,7 @@ const card=p=>`<article class="card"><div class="art">${art(p)}</div><div class=
 const money=p=>"$"+esc(String(p.price).replace(/^\$/,""));
 const slug=p=>String(p.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const buyBtn=p=>p.link?`<a class="buy" href="${esc(p.link)}" target="_top" rel="noopener">Buy now</a>`:`<span class="buy soon">Coming soon</span>`;
+const saleBox=p=>{const l=saleOn()&&(SALE.links||{})[p.name];return l?`<div class="pd-sale"><a class="buy" href="${esc(l)}" target="_top" rel="noopener">${esc(SALE.button)}</a><p>${esc(SALE.note||"")}</p></div>`:""};
 const pcard=p=>`<a class="card" href="#program-${slug(p)}"><div class="art">${art(p)}</div><div class="body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="row"><span class="price">${money(p)}</span><span class="view">View program →</span></div></div></a>`;
 $("#g-programs").innerHTML=PROGRAMS.map(pcard).join("");
 const DEF_INCL=["Day-by-day PDF program, one page per workout","Sets, reps and tempo for every exercise","A column to log your weights each week","Instant download after checkout"];
@@ -351,7 +362,7 @@ function detail(p){
  const paras=String(p.about||p.desc||"").split(/\n+/).filter(Boolean);
  const smp=sampleFor(p);
  return `<a class="pd-back" href="#programs">← All programs</a>
- <div class="pd-top"><div class="art">${art(p)}</div><div><span class="kick">${esc(p.tag||"")}</span><h1>${esc(p.name)}</h1><p class="lead">${esc(p.desc||"")}</p><div class="pd-buy"><span class="price">${money(p)}</span>${buyBtn(p)}${smp?`<button type="button" class="pd-peek">See a sample session ↓</button>`:""}</div></div></div>
+ <div class="pd-top"><div class="art">${art(p)}</div><div><span class="kick">${esc(p.tag||"")}</span><h1>${esc(p.name)}</h1><p class="lead">${esc(p.desc||"")}</p><div class="pd-buy"><span class="price">${money(p)}</span>${buyBtn(p)}${smp?`<button type="button" class="pd-peek">See a sample session ↓</button>`:""}</div>${saleBox(p)}</div></div>
  ${stats.length?`<div class="stats">${stats.map(([k,v])=>`<div><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>`:""}
  ${smp?sampleSheet(smp,p):""}
  <div class="pd-body"><div><h2>About the program</h2>${paras.map(t=>`<p>${esc(t)}</p>`).join("")}

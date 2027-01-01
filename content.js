@@ -18,6 +18,26 @@ window.SITE = {
   headlineAccent: "Carries.",         // orange part of the big headline
   about: "Spainhour Bros Strength Co. is built on collegiate strength and conditioning experience. We write straightforward, proven training for athletes and everyday lifters who want to get stronger, move better and stay that way.",
 
+  /* ---------- SALE ----------
+     Shows a banner on every page and a second button on each program page.
+     Turns itself off at the "ends" time. To stop it early, change on: true to on: false.
+     To stop it for one program, delete that program's line under links.   */
+  sale: {
+    on: true,
+    ends: "2027-01-15T00:00:00-05:00",   // midnight Eastern, end of Jan 14
+    banner: "Buy any program, get a free Logo Tee.",
+    bannerNote: "$5 US shipping. Ends Jan 14, while supplies last.",
+    button: "Get it with a free tee",
+    note: "Free Spainhour Bros Logo Tee in black, gray or white, sizes M–XXL. $5 flat US shipping. Ends Jan 14, while supplies last.",
+    links: {
+      "SIZE": "https://buy.stripe.com/3cI4gz55c8Nz7fy0rO5EY05",
+      "Big 6": "https://buy.stripe.com/00w28r69g6Fr7fycaw5EY06",
+      "Summer Arc": "https://buy.stripe.com/eVqeVd55cfbXeI0fmI5EY07",
+      "Foundational Strength": "https://buy.stripe.com/aFabJ10OW2pbeI0b6s5EY08",
+      "Season of Strength": "https://buy.stripe.com/00wbJ10OW2pbdDW1vS5EY09",
+    },
+  },
+
   /* ---------- PROGRAMS ----------
      Each program gets its own page (click its card). Fields:
      name:      program name (also printed on the cover)
